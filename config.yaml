@@ -1,0 +1,65 @@
+# Loader configuration for the practice-management source (mock).
+# Lines marked CHANGED differ from the config supplied with the exercise.
+source: practice_api
+base_url: http://localhost:8008/v1
+auth:
+  type: api_key
+  header: X-API-Key
+  env_var: PRACTICE_API_KEY          # export PRACTICE_API_KEY=exercise-key-2026
+
+# CHANGED: added. Timestamps that arrive without an offset are read as clinic local time.
+local_timezone: Australia/Sydney
+datetime_formats: ["%d/%m/%Y %H:%M"]  # tried after ISO-8601
+
+# CHANGED: added. If a full read is missing more than this share of known rows,
+# treat it as a bad response and write nothing.
+max_missing_pct: 20
+# CHANGED: added. If a required field can't be read in more than this share of rows, write nothing.
+# Fix the mapping or add the format here, then run again; the same changes are fetched again.
+max_unusable_pct: 20
+
+endpoints:
+  practitioners:
+    path: /practitioners
+    key: id
+    # CHANGED: removed `incremental`. Practitioners have no updated_at and the API ignores
+    # updated_since here, so every run reads all rows and compares them.
+    partition_by: null                # 25 rows; set to `site` to partition
+    columns:
+      id: {type: string, required: true}
+      name: {type: string, required: true}
+      discipline: {type: string, required: true}
+      site: {type: string, required: true}
+      active: {type: bool, required: true}
+
+  appointments:
+    path: /appointments
+    key: id
+    params:
+      include_deleted: "true"         # CHANGED: added. Without it, deletions are invisible.
+    pagination:
+      type: cursor
+      param: cursor
+      next_field: next_cursor         # never null; the loader stops on an empty page
+      limit: 100
+    incremental:
+      param: updated_since
+      field: updated_at
+      lookback_hours: 24              # CHANGED: added. Re-reads a day to catch late updates.
+    partition_by: start_month         # CHANGED: was start_date, about 8 rows per partition
+    columns:
+      id: {type: string, required: true}
+      practitioner_id: {type: string, required: true}
+      client_ref: {type: string, required: true}
+      start_at: {from: [start], type: timestamp, required: true}
+      start_raw: {from: [start], type: string}
+      start_date: {from: [start], type: local_date}
+      start_month: {from: [start], type: local_month}
+      duration_min: {type: int, required: true}
+      status: {type: string, required: true}
+      fee: {type: money, required: true}
+      phone: {from: [phone, contact.phone], type: string}   # moved under `contact` in newer rows
+      preferred_contact: {from: [contact.preferred], type: string}
+      tags: {type: list}              # null = not supplied, [] = supplied and empty
+      updated_at: {type: timestamp, required: true}
+      deleted: {type: bool, required: true}

@@ -1,0 +1,1 @@
+{"data": [{"id": "A000774", "practitioner_id": "P021", "client_ref": "C0366", "start": "2026-09-04T23:15:00Z", "duration_min": 45, "status": "Cancelled", "fee": 85, "updated_at": "2026-09-30T21:39:00Z", "deleted": false, "contact": {"phone": "0476532158", "preferred": "phone"}}], "next_cursor": "MTEwMA==", "page_size": 100}

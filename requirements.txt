@@ -1,0 +1,6 @@
+deltalake==1.7.0
+pyarrow==26.0.1
+PyYAML==6.0.4
+requests==2.34.2
+tzdata==2026.6
+pytest==9.2.0
