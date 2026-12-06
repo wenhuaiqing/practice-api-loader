@@ -189,3 +189,12 @@ def test_full_run_trusts_the_source_even_if_updated_at_went_backwards(env):
     mock_api.STATE.appointments[0].update(status="Fixed", updated_at="2026-07-01T00:00:00Z")
     loader.run(cfg, data, full=True)
     assert table(data)["A000001"]["status"] == "Fixed"
+
+
+def test_same_fee_in_a_different_form_is_not_a_change(env):
+    cfg, data = env
+    loader.run(cfg, data)
+    for a in mock_api.STATE.appointments:
+        a["fee"] = f"{Decimal(str(a['fee'])):.2f}" if not isinstance(a["fee"], str) else float(a["fee"])
+    rep = loader.run(cfg, data, full=True)["endpoints"]["appointments"]
+    assert (rep["status"], rep["written"]["updated"]) == ("ok", 0)

@@ -203,9 +203,10 @@ def convert(value, kind, cfg):
         return t.astimezone(UTC), "timezone assumed" if assumed else None
     if kind == "money":
         amount = Decimal(str(value))
-        if not amount.is_finite() or amount != amount.quantize(Decimal("0.01")):
+        cents = amount.quantize(Decimal("0.01")) if amount.is_finite() else None
+        if cents is None or amount != cents:
             raise ValueError(value)
-        return amount, None
+        return cents, None  # 95, 95.0 and "95.00" are the same fee, so the row is not "changed"
     if kind == "int":
         return int(str(value)), None
     if kind == "bool" and not isinstance(value, bool):

@@ -1,0 +1,2 @@
+{"at": "2026-12-06T14:04:05.409497+00:00", "path": "/appointments", "params": {"include_deleted": "true", "updated_since": "2026-09-29T21:39:00Z", "limit": 100}, "status": 200, "file": "00001_200.json"}
+{"at": "2026-12-06T14:04:05.416445+00:00", "path": "/appointments", "params": {"include_deleted": "true", "updated_since": "2026-09-29T21:39:00Z", "limit": 100, "cursor": "MTAw"}, "status": 200, "file": "00002_200.json"}

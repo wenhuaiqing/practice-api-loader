@@ -1,0 +1,49 @@
+{
+  "run_id": "20261206T140405386149Z",
+  "status": "ok",
+  "endpoints": {
+    "practitioners": {
+      "status": "ok",
+      "mode": "full",
+      "fetched": {
+        "requests": 1,
+        "pages": 1,
+        "rows": 25,
+        "duplicates": 0
+      },
+      "written": {
+        "inserted": 0,
+        "updated": 2,
+        "unchanged": 23,
+        "marked_missing": 0,
+        "rows_in_table": 25
+      },
+      "went_wrong": [],
+      "retried": {},
+      "unsure_about": {}
+    },
+    "appointments": {
+      "status": "ok",
+      "mode": "incremental since 2026-09-29T21:39:00Z",
+      "fetched": {
+        "requests": 2,
+        "pages": 2,
+        "rows": 88,
+        "duplicates": 0
+      },
+      "written": {
+        "inserted": 25,
+        "updated": 43,
+        "unchanged": 20,
+        "rows_in_table": 1025
+      },
+      "went_wrong": [],
+      "retried": {},
+      "unsure_about": {
+        "start_at: timezone assumed": 32,
+        "start_at: missing": 1
+      }
+    }
+  },
+  "seconds": 0.1
+}
